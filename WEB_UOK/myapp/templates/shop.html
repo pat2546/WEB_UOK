@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Shop - U.OK Co., Ltd.{% endblock %}
+
+{% block content %}
+<style>
+    /* CSS ส่วนเดิมที่คุณให้มาคงไว้ทั้งหมดครับ */
+    .shop-header { padding: 40px 60px; background-color: #fff; }
+    .shop-header h2 { color: #007bff; font-size: 28px; margin-bottom: 5px; }
+    .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 30px; padding: 0 60px 80px; }
+    .product-card { background: #f8f9fa; border-radius: 8px; overflow: hidden; position: relative; transition: transform 0.3s ease; }
+    .product-card:hover { transform: translateY(-5px); }
+    .product-image-wrapper { background: #fff; height: 300px; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .product-image-wrapper img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    
+    /* ป้าย Badge ตามรูป */
+    .badge { position: absolute; top: 0; left: 0; background: #007bff; color: white; padding: 5px 15px; font-size: 12px; font-weight: bold; z-index: 10; }
+    
+    .product-info { padding: 20px; background-color: #2c2e3e; color: white; }
+    .product-name { font-size: 18px; font-weight: bold; margin-bottom: 10px; display: block; color: white; text-decoration: none; }
+    .product-price { font-size: 16px; margin-bottom: 5px; }
+    .product-unit { font-size: 12px; opacity: 0.7; }
+    .quick-view { position: absolute; bottom: 0; left: 0; right: 0; background: rgba(255,255,255,0.9); color: #333; text-align: center; padding: 10px; transform: translateY(100%); transition: transform 0.3s; cursor: pointer; font-weight: bold; }
+    .product-card:hover .quick-view { transform: translateY(0); }
+</style>
+
+<div class="shop-header">
+    <h2>บริษัท ยู.โอเค จำกัด</h2>
+</div>
+
+<div class="product-grid">
+    {% for product in products %}
+    <div class="product-card">
+        {% if product.badge_text %}
+        <div class="badge">{{ product.badge_text }}</div>
+        {% endif %}
+
+        <div class="product-image-wrapper">
+            <img src="{% static 'images/' %}{{ product.image_name }}" alt="{{ product.name }}">
+        </div>
+
+        <div class="product-info">
+            <a href="#" class="product-name">{{ product.name }}</a>
+            <div class="product-price">฿{{ product.price }}</div>
+            
+            {% if product.unit_price_info %}
+            <div class="product-unit">{{ product.unit_price_info }}</div>
+            {% endif %}
+        </div>
+        
+        <div class="quick-view">Quick View</div>
+    </div>
+    {% empty %}
+    <div style="grid-column: 1/-1; text-align: center; padding: 50px;">
+        <h3>ขออภัย ขณะนี้ยังไม่มีสินค้าพร้อมจำหน่าย</h3>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

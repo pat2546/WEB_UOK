@@ -1,0 +1,193 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About Us - U.OK Co., Ltd.{% endblock %}
+
+{% block content %}
+<style>
+    /* ปรับพื้นหลังหลักของหน้าให้มี Texture จางๆ */
+    .about-page {
+        background: linear-gradient(135deg, #f5f7fa 0%, #ffffff 100%);
+        padding-bottom: 80px;
+    }
+
+    .about-hero {
+        background: linear-gradient(180deg, rgba(0, 123, 255, 0.1) 0%, rgba(255, 255, 255, 0) 100%);
+        padding: 100px 60px 50px;
+        text-align: center;
+    }
+
+    .about-hero h1 {
+        font-size: 3rem;
+        color: #0056b3;
+        font-weight: 800;
+        margin-bottom: 10px;
+        letter-spacing: -1px;
+    }
+
+    .about-content {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 20px 60px 80px;
+        line-height: 2;
+        font-size: 1.15rem;
+        color: #444;
+    }
+
+    /* ส่วนค่านิยมดีไซน์ใหม่ (Modern Glassmorphism) */
+    .values-container {
+        position: relative;
+        padding: 100px 0;
+        background: url("{% static 'images/forest_bg.jpg' %}") no-repeat center center/cover;
+        background-attachment: fixed; /* ทำให้พื้นหลังดูมีมิติเวลาเลื่อนหน้าจอ */
+    }
+
+    /* Overlay สีน้ำเงินโปร่งแสงทับรูปพื้นหลัง */
+    .values-container::before {
+        content: "";
+        position: absolute;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: linear-gradient(135deg, rgba(0, 86, 179, 0.9) 0%, rgba(0, 123, 255, 0.7) 100%);
+        z-index: 1;
+    }
+
+    .values-inner {
+        position: relative;
+        z-index: 2;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 40px;
+    }
+
+    .section-label-modern {
+        display: inline-block;
+        background: #ffffff;
+        color: #0056b3;
+        padding: 8px 30px;
+        border-radius: 50px;
+        font-weight: 800;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        margin-bottom: 40px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    /* Grid สำหรับค่านิยมแบบ Card ทันสมัย */
+    .values-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+    }
+
+    .value-card {
+        background: rgba(255, 255, 255, 0.1); /* กระจกโปร่งแสง */
+        backdrop-filter: blur(10px); /* เอฟเฟกต์เบลอ */
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        padding: 30px 20px;
+        border-radius: 20px;
+        color: white;
+        transition: all 0.4s ease;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+    }
+
+    .value-card:hover {
+        transform: translateY(-10px);
+        background: rgba(255, 255, 255, 0.2);
+        border-color: rgba(255, 255, 255, 0.5);
+        box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    }
+
+    .value-card .icon-circle {
+        width: 50px;
+        height: 50px;
+        background: white;
+        color: #0056b3;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        font-size: 1.5rem;
+        font-weight: bold;
+    }
+
+    .value-card h3 {
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin-bottom: 15px;
+        line-height: 1.4;
+    }
+
+    .value-card p {
+        font-size: 0.95rem;
+        line-height: 1.6;
+        opacity: 0.9;
+    }
+
+    @media (max-width: 768px) {
+        .about-content { padding: 20px 30px; }
+        .values-grid { grid-template-columns: 1fr; }
+    }
+</style>
+
+<div class="about-page">
+    <div class="about-hero">
+        <h1>เกี่ยวกับเรา</h1>
+        <p style="font-size: 1.5rem; color: #666;">บริษัท ยู.โอเค จำกัด</p>
+    </div>
+
+    <div class="about-content">
+        <p>
+            <strong>เราคือผู้ให้บริการด้านการผลิตครบวงจร</strong> ทั้งในด้าน น้ำดื่มคุณภาพสูง ผลิตภัณฑ์สมุนไพรปลอดภัยตามมาตรฐาน และเครื่องสำอางที่ใส่ใจในทุกขั้นตอน ด้วยประสบการณ์และความเชี่ยวชาญ เรามุ่งมั่นพัฒนาโรงงานที่ได้มาตรฐาน ตอบโจทย์ทั้งลูกค้าทั่วไปและแบรนด์ที่ต้องการสร้างผลิตภัณฑ์ของตนเอง เพราะเราเชื่อว่า... <span style="color: #007bff; font-weight: bold;">"คุณภาพคือหัวใจของทุกสิ่งที่เราทำ"</span>
+        </p>
+
+        <div style="background: white; padding: 40px; border-radius: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); margin: 50px 0;">
+            <h3 style="color: #0056b3; margin-top: 0; font-size: 1.8rem;">วิสัยทัศน์และพันธกิจ</h3>
+            <p style="margin-bottom: 0;">
+                ยู.โอเค จำกัด – ผู้ผลิตน้ำดื่ม สมุนไพร และเครื่องสำอางครบวงจร เราเชี่ยวชาญด้านการผลิตที่ได้มาตรฐาน เพื่อส่งมอบคุณภาพที่คุณไว้วางใจได้ พร้อมเป็นพาร์ตเนอร์ที่เติบโตไปกับแบรนด์ของคุณ เรามุ่งมั่นพัฒนาโรงงานให้ได้มาตรฐานระดับสูง ใส่ใจในทุกกระบวนการผลิต ตั้งแต่การคัดเลือกวัตถุดิบ ไปจนถึงการควบคุมคุณภาพอย่างเข้มงวด
+            </p>
+        </div>
+    </div>
+
+    <div class="values-container">
+        <div class="values-inner">
+            <div style="text-align: center;">
+                <span class="section-label-modern">Our Values</span>
+                <h2 style="color: white; font-size: 2.5rem; margin-bottom: 50px; font-weight: 800;">ค่านิยมองค์กร</h2>
+            </div>
+            
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="icon-circle">Q</div>
+                    <h3>คุณภาพคือหัวใจ<br>(Quality First)</h3>
+                    <p>เราใส่ใจในทุกขั้นตอนการผลิต เพื่อคุณภาพและความปลอดภัยสูงสุด</p>
+                </div>
+                <div class="value-card">
+                    <div class="icon-circle">I</div>
+                    <h3>ยึดมั่นในมาตรฐาน<br>(Integrity)</h3>
+                    <p>เราดำเนินงานอย่างโปร่งใส มีจรรยาบรรณ มาตรฐานระดับสากล</p>
+                </div>
+                <div class="value-card">
+                    <div class="icon-circle">P</div>
+                    <h3>ร่วมสร้างความสำเร็จ<br>(Partnership)</h3>
+                    <p>เราเติบโตไปพร้อมกับลูกค้า และมุ่งหวังสิ่งที่ไว้วางใจได้เสมอ</p>
+                </div>
+                <div class="value-card">
+                    <div class="icon-circle">S</div>
+                    <h3>ใส่ใจธรรมชาติ<br>(Sustainability)</h3>
+                    <p>เรารับผิดชอบต่อสิ่งแวดล้อม และทุกสิ่งที่ส่งผลกระทบต่อโลก</p>
+                </div>
+                <div class="value-card">
+                    <div class="icon-circle">N</div>
+                    <h3>นวัตกรรมแห่งอนาคต<br>(Innovation)</h3>
+                    <p>เราไม่หยุดพัฒนา เพื่อสร้างสรรค์ผลิตภัณฑ์ที่ตอบโจทย์ตลาดโลก</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
